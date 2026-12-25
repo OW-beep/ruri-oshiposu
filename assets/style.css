@@ -132,7 +132,7 @@ h2{
   font-size:.7rem;font-weight:700;border-radius:999px;padding:.1rem .55rem;
 }
 .affiliate a{
-  display:inline-block;margin-top:.35rem;background:var(--pink);color:#fff;
+  display:inline-block;margin:.35rem .25rem 0;background:var(--pink);color:#fff;
   text-decoration:none;border-radius:999px;padding:.5rem 1.4rem;font-weight:700;
 }
 

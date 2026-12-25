@@ -11,11 +11,11 @@ function renderGroups(){
 function renderMembers(){
   const g=groupById(state.group);
   $("#memberTitle").textContent=`${g.name}（${g.reading}）メンバー`;
-  $("#members").innerHTML=g.members.map(([name,reading,handle])=>`
+  $("#members").innerHTML=g.members.map(([name,reading,handle,xinfo])=>`
     <div class="member-card" data-name="${esc(name)}" tabindex="0" role="button" aria-label="${esc(name)}の詳細">
       <div class="face" aria-hidden="true">${esc([...name][0])}</div>
       <div class="name">${esc(name)}</div><div class="reading">${esc(reading)}</div>
-      ${handle?`<div class="handle">@${esc(handle)}</div>`:`<div class="unknown">個人X：不明</div>`}
+      ${handle?`<div class="handle">@${esc(handle)}</div>`:(xinfo&&xinfo.none?`<div class="unknown">個人X：なし（未公開）</div>`:`<div class="unknown">個人X：不明</div>`)}
     </div>`).join("");
   document.querySelectorAll(".member-card").forEach(c=>{
     const open=()=>{state.member=c.dataset.name;renderMemberDetail();renderRecords();};
@@ -33,9 +33,9 @@ function renderMemberDetail(){
     <h3>${esc(name)}（${esc(reading)}）</h3>
     <table>
       <tr><th>グループ</th><td>${esc(g.name)}</td></tr>
-      <tr><th>個人X</th><td>${handle?`<a href="https://x.com/${esc(handle)}" target="_blank" rel="noopener">@${esc(handle)}</a>`:"不明（公開情報で確認できていません）"}</td></tr>
+      <tr><th>個人X</th><td>${handle?`<a href="https://x.com/${esc(handle)}" target="_blank" rel="noopener">@${esc(handle)}</a>`:(xinfo&&xinfo.none?"なし（未公開・2026-12-26調査で確認できず）":"不明（公開情報で確認できていません）")}</td></tr>
       <tr><th>X開設時期</th><td>不明</td></tr>
-      ${xinfo?`<tr><th>フォロワー</th><td>${esc(xinfo.followers)}（2026-12-26調査）${xinfo.staff?"／STAFF運用":""}</td></tr>
+      ${xinfo&&xinfo.followers?`<tr><th>フォロワー</th><td>${esc(xinfo.followers)}（2026-12-26調査）${xinfo.staff?"／STAFF運用":""}</td></tr>
       <tr><th>投稿数</th><td>${xinfo.posts.toLocaleString()}件（2026-12-26調査）</td></tr>`:`<tr><th>投稿数</th><td>不明</td></tr>`}
       <tr><th>公式サイト</th><td><a href="${esc(g.official)}" target="_blank" rel="noopener">${esc(g.official)}</a></td></tr>
       <tr><th>Wikipedia</th><td><a href="${esc(g.wiki)}" target="_blank" rel="noopener">${esc(g.name)} - Wikipedia</a></td></tr>
@@ -84,6 +84,27 @@ function renderRecords(){
     </article>`).join("");
   $("#emptyMsg").hidden=list.length>0;
 }
-function renderAll(){renderGroups();renderMembers();renderFilters();renderGraph();renderRecords();}
+// 楽天検索リンク（アフィリエイトIDが入っていればアフィリエイトURL、空なら通常検索）
+function rakutenUrl(keyword){
+  const search="https://search.rakuten.co.jp/search/mall/"+encodeURIComponent(keyword)+"/";
+  if(!RAKUTEN_AFFILIATE_ID)return search;
+  const enc=encodeURIComponent(search);
+  return `https://hb.afl.rakuten.co.jp/ichiba/${RAKUTEN_AFFILIATE_ID}/?pc=${enc}&m=${enc}`;
+}
+// Amazon検索リンク（タグが入っていればアソシエイトURL、空なら通常検索）
+function amazonUrl(keyword){
+  const base="https://www.amazon.co.jp/s?k="+encodeURIComponent(keyword);
+  return AMAZON_ASSOCIATE_TAG?`${base}&tag=${encodeURIComponent(AMAZON_ASSOCIATE_TAG)}`:base;
+}
+function renderAffiliate(){
+  const g=groupById(state.group);
+  const kw=RAKUTEN_KEYWORDS[state.group]||RAKUTEN_KEYWORDS.generic;
+  $("#affiliate").innerHTML=`
+    <span class="pr">PR</span>
+    <p>${esc(g.name)}のCD・Blu-ray・グッズは楽天・Amazonで探せます</p>
+    <a href="${esc(rakutenUrl(kw))}" target="_blank" rel="nofollow sponsored noopener">楽天で『${esc(kw)}』を探す</a>
+    <a href="${esc(amazonUrl(kw))}" target="_blank" rel="nofollow sponsored noopener">Amazonで『${esc(kw)}』を探す</a>`;
+}
+function renderAll(){renderGroups();renderMembers();renderFilters();renderGraph();renderRecords();renderAffiliate();}
 $("#q").addEventListener("input",e=>{state.q=e.target.value.trim();renderRecords();});
 renderAll();

@@ -4,7 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>るりの推しポス！｜私の好きなアイドルのX投稿を追える記録庫</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
 <meta name="description" content="るりの推しポス！は、私の好きなアイドルのX投稿を追えるように作りました。=LOVE・≠ME・≒JOY・M!LK・超特急・原因は自分にある。のメンバー個人Xと公式情報を、カテゴリ別・月別に記録するアーカイブです。">
+<meta property="og:image" content="https://ruri-oshiposu.vercel.app/assets/og-image.png">
 <meta property="og:title" content="るりの推しポス！｜推しの投稿の記録庫">
 <meta property="og:description" content="私の好きなアイドルのX投稿を追えるように作りました。メンバー別・カテゴリ別・月別の投稿アーカイブ。">
 <meta property="og:type" content="website">
@@ -20,12 +25,18 @@
     メンバー個人のX投稿と公式情報を、カテゴリ別・月別に記録していく場所です。<br>
     リアルタイム速報じゃなくて、気になったときに遡れる「記録庫」です。</p>
     <p class="ruri-note">こんにちは、Ruriです。推しの投稿が流れて消えてしまうのがもったいなくて、少しずつ集めています。</p>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
     <div class="searchbox">
-      <input id="q" type="search" placeholder="キーワードで探す（例：東京ドーム、シングル）" aria-label="記録を検索">
+      <input id="q" type="search" placeholder="メンバー名・グループ名・キーワードで探す（例：佐野、東京ドーム）" aria-label="記録を検索">
+      <button id="clearQ" class="clear-q" hidden aria-label="検索をクリア">×</button>
     </div>
     <nav id="groupNav" class="group-nav" aria-label="グループ"></nav>
   </div>
-</header>
+</div>
 
 <main>
   <section id="memberSection">
@@ -35,7 +46,7 @@
   </section>
 
   <section>
-    <h2>推しの投稿の記録庫</h2>
+    <h2>推しの投稿の記録庫 <span id="resultCount" class="result-count"></span></h2>
     <div id="catFilters" class="cat-filters"></div>
     <div id="monthFilters" class="month-filters"></div>
     <div class="graph-wrap">
@@ -64,6 +75,8 @@
   <p class="foot-logo">るりの推しポス！</p>
   <p class="small">運営：Ruri（推し活の合間に、少しずつ更新してます）</p>
   <p class="small">出典：各グループ公式サイト／公式X／Wikipedia（2026年12月26日確認）</p>
+  <nav class="small"><p>推し活ブログ：<a href="articles/equal-love-x.html">=LOVEメンバーX一覧</a>／<a href="articles/not-equal-me-x.html">≠MEメンバーX一覧</a>／<a href="articles/nearly-equal-joy-x.html">≒JOYメンバーX一覧</a>／<a href="articles/milk-x-followers.html">M!LKフォロワー数まとめ</a>／<a href="articles/bullettrain-x.html">超特急メンバー個人X</a>／<a href="articles/how-to-find-old-posts.html">推しの過去投稿を遡る方法</a></p></nav>
+  <p class="small">メンバー写真はWikimedia Commonsのフリー素材を使用し、作者・ライセンスは各メンバー詳細に記載しています。</p>
 </footer>
 
 <script src="assets/data.js"></script>

@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ruri-oshiposu.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ruri-oshiposu.vercel.app/articles/equal-love-x.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ruri-oshiposu.vercel.app/articles/not-equal-me-x.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ruri-oshiposu.vercel.app/articles/nearly-equal-joy-x.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ruri-oshiposu.vercel.app/articles/milk-x-followers.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ruri-oshiposu.vercel.app/articles/bullettrain-x.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ruri-oshiposu.vercel.app/articles/how-to-find-old-posts.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

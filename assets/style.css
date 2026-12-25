@@ -1,0 +1,155 @@
+:root{
+  --ink:#4a3f47; --muted:#8d7d88; --paper:#fdfaf7; --card:#ffffff;
+  --pink:#e88bb0; --pink-deep:#c95d8a; --pink-soft:#fbe9f1;
+  --mint-soft:#e9f4ee; --lav-soft:#f0ecf8;
+  --line:#eadfe6;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; color:var(--ink); line-height:1.8;
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","YuGothic",sans-serif;
+  background:var(--paper);
+}
+::selection{background:var(--pink-soft)}
+
+/* ── ヘッダー ── */
+.hero{padding:2.4rem 1rem 1.4rem;text-align:center}
+.hero-inner{
+  max-width:760px;margin:0 auto;background:var(--card);
+  border:1px solid var(--line);border-radius:16px;
+  padding:2rem 1.4rem 1.6rem;
+}
+.logo{
+  margin:0;font-size:2rem;font-weight:800;color:var(--pink-deep);
+  letter-spacing:.03em;line-height:1.3;
+}
+h1{font-size:1.25rem;line-height:1.65;margin:.7rem 0 .4rem;font-weight:700}
+.sub{color:var(--muted);font-size:.93rem;margin:.4rem 0 0}
+.ruri-note{
+  display:inline-block;margin-top:1rem;background:var(--mint-soft);
+  border-radius:8px;padding:.45rem 1rem;font-size:.88rem;
+}
+.searchbox{max-width:520px;margin:1.2rem auto .4rem}
+.searchbox input{
+  width:100%;padding:.7rem 1.1rem;font-size:1rem;font-family:inherit;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:999px;outline:none;
+}
+.searchbox input:focus{border-color:var(--pink)}
+.searchbox input::placeholder{color:#bfaeb9}
+
+/* ── グループ切り替え・フィルタ ── */
+.group-nav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1rem}
+.group-nav button,.cat-filters button,.month-filters button{
+  font-family:inherit;cursor:pointer;background:#fff;color:var(--ink);
+  border:1px solid var(--line);border-radius:999px;
+  padding:.4rem 1rem;font-size:.95rem;font-weight:600;
+}
+.group-nav button:hover,.cat-filters button:hover,.month-filters button:hover{border-color:var(--pink)}
+.group-nav button.active{color:#fff;border-color:transparent}
+.cat-filters button.active,.month-filters button.active{
+  background:var(--pink);color:#fff;border-color:var(--pink)}
+
+main{max-width:920px;margin:0 auto;padding:.6rem 1rem 1rem}
+section{margin-top:1.8rem}
+h2{
+  font-size:1.18rem;font-weight:700;margin:0 0 .9rem;padding-bottom:.35rem;
+  border-bottom:2px solid var(--pink-soft);
+}
+
+/* ── メンバーカード ── */
+.member-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:.8rem}
+.member-card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:1rem .7rem .85rem;text-align:center;cursor:pointer;
+}
+.member-card:hover{border-color:var(--pink)}
+.member-card .face{
+  width:48px;height:48px;margin:0 auto .45rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.15rem;font-weight:700;color:#fff;
+}
+.member-card:nth-child(4n+1) .face{background:#e88bb0}
+.member-card:nth-child(4n+2) .face{background:#7fbfa3}
+.member-card:nth-child(4n+3) .face{background:#a793d6}
+.member-card:nth-child(4n+4) .face{background:#dfb04e}
+.member-card .name{font-weight:700}
+.member-card .reading{color:var(--muted);font-size:.78rem}
+.member-card .handle{font-size:.8rem;color:var(--pink-deep);word-break:break-all;font-weight:600}
+.member-card .unknown{font-size:.8rem;color:var(--muted)}
+
+.member-detail{
+  background:var(--lav-soft);border-radius:12px;
+  padding:1.1rem 1.2rem;margin-top:1rem;
+}
+.member-detail h3{margin:.1rem 0 .6rem}
+.member-detail table{border-collapse:collapse;font-size:.93rem}
+.member-detail th{text-align:left;color:var(--muted);padding:.15rem 1.1rem .15rem 0;font-weight:600;white-space:nowrap}
+.member-detail a{color:var(--pink-deep);font-weight:600}
+.member-detail button{
+  font-family:inherit;font-weight:600;cursor:pointer;background:#fff;color:var(--ink);
+  border:1px solid var(--line);border-radius:999px;padding:.25rem .9rem;margin-left:.4rem;
+}
+
+/* ── 記録庫 ── */
+.cat-filters,.month-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:.55rem 0}
+.graph-wrap{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:1rem 1.1rem;margin:1rem 0;
+}
+.graph-wrap h3{margin:.1rem 0 .7rem;font-size:.95rem}
+.graph{display:flex;align-items:flex-end;gap:.7rem;min-height:92px;overflow-x:auto;padding-top:.2rem}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:52px}
+.bar{width:30px;border-radius:6px 6px 0 0;background:var(--pink);min-height:5px}
+.bar-col:nth-child(3n+2) .bar{background:#8fc9ac}
+.bar-col:nth-child(3n) .bar{background:#b3a3dd}
+.bar-label{font-size:.72rem;color:var(--muted)}
+.bar-num{font-size:.82rem;font-weight:700}
+
+.records{display:grid;gap:.9rem}
+.record{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:1rem 1.15rem;
+}
+.record .meta{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+.record .cat{
+  background:var(--pink-soft);color:var(--pink-deep);
+  border-radius:999px;padding:.02rem .65rem;font-weight:700;
+}
+.record h3{margin:.4rem 0 .25rem;font-size:1.03rem;line-height:1.55}
+.record p{margin:.25rem 0;font-size:.93rem}
+.record .stats{font-size:.78rem;color:var(--muted)}
+.record a{color:var(--pink-deep);font-weight:700;text-decoration:none}
+.record a:hover{text-decoration:underline}
+.empty{color:var(--muted);text-align:center;padding:1.6rem .5rem}
+
+/* ── アフィリエイト枠 ── */
+.affiliate{
+  position:relative;background:#fffdf5;border:1px solid #ecd9a0;border-radius:12px;
+  padding:1.1rem;margin:1.8rem 0 .4rem;text-align:center;
+}
+.affiliate .pr{
+  position:absolute;top:.6rem;left:.8rem;background:#dfb04e;color:#fff;
+  font-size:.7rem;font-weight:700;border-radius:999px;padding:.1rem .55rem;
+}
+.affiliate a{
+  display:inline-block;margin-top:.35rem;background:var(--pink);color:#fff;
+  text-decoration:none;border-radius:999px;padding:.5rem 1.4rem;font-weight:700;
+}
+
+/* ── このサイトについて ── */
+.about ul{list-style:none;padding:0;margin:0;font-size:.93rem}
+.about li{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:.6rem 1rem .6rem 1.6rem;margin-bottom:.55rem;position:relative;
+}
+.about li::before{content:"・";position:absolute;left:.6rem;color:var(--pink);font-weight:700}
+
+footer{text-align:center;color:var(--muted);padding:2.2rem 1rem 2.6rem;font-size:.9rem}
+footer .foot-logo{color:var(--pink-deep);font-weight:700;font-size:1.05rem}
+footer .small{font-size:.78rem;margin:.2rem 0}
+
+@media(min-width:700px){
+  h1{font-size:1.55rem}
+  .logo{font-size:2.5rem}
+  .hero-inner{padding:2.4rem 2rem 1.9rem}
+}
